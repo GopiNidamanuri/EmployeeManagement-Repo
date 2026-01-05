@@ -16,7 +16,7 @@ namespace EmployeeManagement.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult>GetBy()
+        public async Task<IActionResult>GetByAshok()
         {
             var employee = await _employeeRepository.GetAllAsync();
 

@@ -16,6 +16,18 @@ namespace EmployeeManagement.Controllers
         }
 
         [HttpGet]
+        public async Task<IActionResult>GetBy()
+        {
+            var employee = await _employeeRepository.GetAllAsync();
+
+            if (employee != null && employee.Count == 0)
+            {
+                return NotFound();
+            }
+            return Ok(employee);
+        }
+
+        [HttpGet]
         public async Task<IActionResult>GetAllAsync()
         {
             var employee = await _employeeRepository.GetAllAsync();
